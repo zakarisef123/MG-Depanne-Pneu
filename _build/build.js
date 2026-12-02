@@ -84,7 +84,10 @@ function serviceCards(dept, city) {
   return `<ul class="cards">${SERVICES.map((s) => {
     const href = dept ? `/${s.slug}-${dept.slugBase}/` : `/${s.slug}/`;
     const where = city ? ` à ${city.label}` : dept ? ` ${dept.in}` : '';
-    return `<li><a class="card card-photo" href="${href}"><span class="card-img">${img(s.img, s.alt, { sizes: '(min-width: 980px) 380px, (min-width: 640px) 50vw, 100vw' })}</span><span class="card-body"><span class="ic">${icon(s.icon)}</span><h3>${esc(s.name)}${esc(where)}</h3><p>${esc(s.pitch)}</p><span class="more">En savoir plus${icon('arrow-right')}</span></span></a></li>`;
+    const waTxt = `Bonjour, j'ai besoin d'un ${s.name.toLowerCase()}${city ? ' à ' + city.label : ''}, je suis à `;
+    return `<li><div class="card card-photo"><span class="card-img">${img(s.img, s.alt, { sizes: '(min-width: 980px) 380px, (min-width: 640px) 50vw, 100vw' })}</span><div class="card-body"><span class="ic">${icon(s.icon)}</span><h3><a class="card-link" href="${href}">${esc(s.name)}${esc(where)}</a></h3><p>${esc(s.pitch)}</p>
+<div class="card-cta"><a class="btn btn-call js-call" href="${TEL}">${icon('phone')}Appeler</a><a class="btn btn-wa js-wa" href="${waHref(waTxt)}" target="_blank" rel="noopener">${app('wa')}WhatsApp</a></div>
+<span class="more" aria-hidden="true">En savoir plus${icon('arrow-right')}</span></div></div></li>`;
   }).join('')}</ul>`;
 }
 
