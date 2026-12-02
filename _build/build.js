@@ -175,12 +175,8 @@ ${stats()}
 <section class="sec sec-light" data-s="services" aria-labelledby="svc-t"><div class="wrap">
 <div class="head"><span class="eyebrow">Nos interventions</span><h2 id="svc-t" class="h-l">Dépannage pneu sur place, <span class="kw">sans remorquage</span></h2><p class="lead">Pour les voitures particulières, là où vous êtes : sur la route, un parking, devant chez vous ou au travail.</p></div>
 ${serviceCards()}</div></section>
-<section class="statement sec-light" data-s="statement" aria-labelledby="st-t"><div class="wrap">
-<h2 id="st-t" class="st-big"><span>On décroche.</span><span>On arrive.</span><span class="kw">On répare.</span></h2>
-<ul class="st-facts"><li><b>30 min</b><span>en moyenne pour arriver, partout en Île-de-France</span></li><li><b>24h/24</b><span>nuit, week-end et jours fériés compris</span></li><li><b>5,0 ★</b><span>sur Google, ${BIZ.reviews} avis clients</span></li></ul>
-</div></section>
 <section class="sec sec-alt" data-s="etapes" aria-labelledby="how-t"><div class="wrap">
-<div class="split"><figure class="media rv-in" style="margin:0;aspect-ratio:4/3">${img('pneu-creve-nuit-route-mouillee', 'Pneu crevé à plat sur une route mouillée la nuit : dépannage crevaison de nuit en Île-de-France')}</figure>
+<div class="split"><figure class="media rv-in" style="margin:0;aspect-ratio:4/3">${img('crevaison-jante', 'Pneu crevé à plat sur une roue de voiture : dépannage crevaison en Île-de-France')}</figure>
 <div><div class="head"><span class="eyebrow">Pneu crevé maintenant</span><h2 id="how-t" class="h-l">Vous êtes en panne ? <span class="kw">Suivez le guide.</span></h2></div>${safety()}
 <div class="cta-row"><a class="btn btn-ghost" href="/pneu-creve-que-faire/">${icon('triangle-alert')}Pneu crevé : que faire ?</a></div></div></div>
 <div style="margin-top:48px">${steps()}</div></div></section>
