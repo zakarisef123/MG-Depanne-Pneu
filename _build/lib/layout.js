@@ -53,6 +53,7 @@ function header(active) {
   const svcMenu = SERVICES.map((s) => `<a href="/${s.slug}/"><span class="ic">${icon(s.icon)}</span><span><b>${esc(s.name)}</b><small>${esc(s.short)}</small></span></a>`).join('');
   const zoneMenu = DEPTS.map((d) => `<a href="/depannage-pneu-${d.slugBase}/"><span class="ic">${icon('map-pin')}</span><span><b>${esc(d.name)} (${d.code})</b><small>Dépannage pneu ${esc(d.in.replace(/^(dans |en |à )/, ''))}</small></span></a>`).join('');
   return `<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="infobar"><div class="wrap"><span><span class="dot" aria-hidden="true"></span>Disponible 24h/24 · 7j/7, jours fériés compris</span><span>${icon('map-pin')}Paris et toute l'Île-de-France</span><a href="${BIZ.maps}" target="_blank" rel="noopener"><span class="stars">★★★★★</span> ${BIZ.rating} sur Google · ${BIZ.reviews} avis</a><a class="js-call" href="${TEL}">${icon('phone')}${BIZ.phone}</a></div></div>
 <header class="hdr" id="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="${BIZ.name} — accueil">${LOGO()}</a>
 <nav class="nav" aria-label="Navigation principale">

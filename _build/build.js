@@ -62,11 +62,11 @@ const img = (name, alt, { eager = false, cls = '', sizes = '(min-width: 980px) 5
   return `<img${cls ? ` class="${cls}"` : ''} src="${m.src}"${m.srcset ? ` srcset="${m.srcset}" sizes="${sizes}"` : ''} width="${m.w}" height="${m.h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 };
 
-const stats = () => `<section class="stats" aria-label="${BIZ.name} en chiffres"><div class="wrap"><ul>
-<li><strong>${BIZ.rating} <span class="s">★</span></strong><span>note Google</span></li>
-<li><strong>${BIZ.reviews}</strong><span>avis clients</span></li>
-<li><strong>24h/24</strong><span>7j/7, jours fériés</span></li>
-<li><strong>30 min</strong><span>en moyenne sur place</span></li></ul></div></section>`;
+const stats = () => `<section class="stats" aria-label="${BIZ.name} en chiffres"><div class="wrap"><ul class="stats-card">
+<li><span class="st-ic">${app('google')}</span><span><strong>${BIZ.rating} <span class="s">★</span></strong><span>note Google</span></span></li>
+<li><span class="st-ic">${icon('thumbs-up')}</span><span><strong>${BIZ.reviews}</strong><span>avis clients</span></span></li>
+<li><span class="st-ic">${icon('clock-3')}</span><span><strong>24h/24</strong><span>7j/7, jours fériés</span></span></li>
+<li><span class="st-ic">${icon('timer')}</span><span><strong>30 min</strong><span>en moyenne sur place</span></span></li></ul></div></section>`;
 
 function pageHero({ crumbs, eyebrow, h1, lead, image = 'depannage-pneu-essonne-hero-960', alt = '', chips = true }) {
   return `<section class="phero" data-s="hero">
@@ -91,10 +91,10 @@ function serviceCards(dept, city) {
   }).join('')}</ul>`;
 }
 
-const steps = (place = 'là où vous êtes') => `<ol class="steps">
-<li class="step rv-in"><span class="ic">${icon('phone-call')}</span><h3>Vous appelez</h3><p>On décroche tout de suite, jour et nuit. Envoyez votre position sur WhatsApp en un geste.</p></li>
-<li class="step rv-in"><span class="ic">${icon('badge-euro')}</span><h3>Prix et heure d'arrivée annoncés</h3><p>Avant de partir. Vous savez tout, sans mauvaise surprise.</p></li>
-<li class="step rv-in"><span class="ic">${icon('wrench')}</span><h3>On change le pneu, vous repartez</h3><p>Sur place, ${esc(place)}. Sans remorquage, sans garage.</p></li></ol>`;
+const steps = (place = 'là où vous êtes') => `<ol class="timeline">
+<li><span class="tl-dot">${icon('phone-call')}</span><span class="tl-n">Étape 1</span><h3>Vous appelez</h3><p>On décroche tout de suite, jour et nuit. Envoyez votre position sur WhatsApp en un geste.</p></li>
+<li><span class="tl-dot">${icon('badge-euro')}</span><span class="tl-n">Étape 2</span><h3>Prix et heure d'arrivée annoncés</h3><p>Avant de partir. Vous savez tout, sans mauvaise surprise.</p></li>
+<li><span class="tl-dot">${icon('wrench')}</span><span class="tl-n">Étape 3</span><h3>On change le pneu, vous repartez</h3><p>Sur place, ${esc(place)}. Sans remorquage, sans garage.</p></li></ol>`;
 
 const reviewsSection = (title = `Avis clients : ${BIZ.rating} sur Google`) => `<section class="sec sec-light" data-s="avis" aria-labelledby="avis-t"><div class="wrap">
 <span class="eyebrow">Ce que disent nos clients</span>
@@ -117,7 +117,7 @@ const shareSection = () => `<section class="sec" data-s="position" aria-labelled
 </div><p class="share-msg" aria-live="polite" style="margin-top:12px"></p></div>
 </div></div></section>`;
 
-const finalCta = (h = 'Pneu crevé maintenant ? Ne restez pas bloqué.', sub = 'On décroche 24h/24, 7j/7') => `<section class="final" data-s="final" aria-labelledby="final-t"><div class="wrap">
+const finalCta = (h = 'Pneu crevé maintenant ? Ne restez pas bloqué.', sub = 'On décroche 24h/24, 7j/7') => `<section class="final" data-s="final" aria-labelledby="final-t"><div class="final-bg" aria-hidden="true"><img src="/images/depannage-pneu-essonne-hero-960.webp" alt="" loading="lazy" decoding="async" width="960" height="537"></div><div class="wrap">
 <h2 id="final-t">${h}</h2><p>${esc(sub)}</p>
 <a class="btn btn-light btn-xl btn-urg js-call" href="${TEL}"><span class="u1">${icon('phone')}URGENCE PNEU</span><span class="u2">${BIZ.phone}</span></a>
 <p style="font-size:15px;font-weight:500">Prix annoncé avant de partir · CB et espèces</p></div></section>`;
@@ -131,6 +131,17 @@ const related = (title, links, light = false) => `<section class="sec${light ? '
 const safety = () => `<div class="alert rv-in">${icon('triangle-alert')}<p><b>En attendant le dépanneur :</b> garez-vous le plus à droite possible, allumez vos warnings, enfilez votre gilet et mettez-vous à l'abri derrière la glissière ou sur le trottoir. Sur autoroute, appelez avec la borne orange.</p></div>`;
 
 const deptGrid = (light = false) => `<ul class="deps">${DEPTS.map((d) => `<li class="rv-in"><a class="dep" href="${d.url}"><b>${d.code}</b><span>${esc(d.name)}</span><small>${citiesOf(d.code).length} villes desservies</small></a></li>`).join('')}</ul>`;
+
+const MAP = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'idf-map.json'), 'utf8'));
+const LBL = { '75': [0, 0], '92': [-16, 2], '93': [16, -4], '94': [14, 12] };
+function idfMap(active) {
+  const order = ['77', '78', '91', '95', '94', '93', '92', '75'];
+  const paths = order.map((c) => { const m = MAP.deps[c], d = deptBy[c]; return `<a href="${d.url}" class="map-dep${c === active ? ' is-on' : ''}" aria-label="Dépannage pneu ${esc(d.name)} (${c})"><path d="${m.d}"/></a>`; }).join('');
+  const labels = order.map((c) => { const m = MAP.deps[c], o = LBL[c] || [0, 0], small = ['75', '92', '93', '94'].includes(c); return `<text x="${m.cx + o[0]}" y="${m.cy + o[1] + 4}" class="map-lbl${small ? ' sm' : ''}">${c}</text>`; }).join('');
+  const pulses = ['77', '78', '91', '95'].map((c, i) => `<circle cx="${MAP.deps[c].cx}" cy="${MAP.deps[c].cy + 22}" r="5" class="map-pulse" style="animation-delay:${i * 0.5}s"/>`).join('');
+  return `<figure class="idf-map" style="margin:0"><svg viewBox="-10 -10 ${MAP.w + 20} ${MAP.h + 20}" role="img" aria-label="Carte des départements d'Île-de-France desservis">${paths}<g aria-hidden="true">${pulses}${labels}</g></svg></figure>`;
+}
+const zonesBlock = (active) => `<div class="zones-split"><div class="rv-in">${idfMap(active)}</div><ul class="dep-list">${DEPTS.map((d) => `<li><a href="${d.url}"${d.code === active ? ' aria-current="page"' : ''}><b>${d.code}</b><span>${esc(d.name)}<small>${citiesOf(d.code).length} villes desservies</small></span>${icon('arrow-right')}</a></li>`).join('')}</ul></div>`;
 
 // ---------------------------------------------------------------- pages
 const pages = [];
@@ -181,7 +192,7 @@ ${ticket()}</div></section>
 <section class="sec sec-alt" data-s="pourquoi" aria-labelledby="why-t"><div class="wrap split r">
 <figure class="media rv-in" style="margin:0;aspect-ratio:4/5">${img('technicien-depannage-pneu-sur-place', "Technicien MG Dépanne Pneus en gilet haute visibilité avec une clé à choc à côté d'une voiture : changement de pneu à domicile")}</figure>
 <div><div class="head"><span class="eyebrow">Pourquoi nous appeler</span><h2 id="why-t" class="h-l">Le dépanneur pneu mobile de l'Île-de-France</h2></div>
-<ul class="ticks">
+<ul class="ticks tiles">
 <li>${icon('zap')}<div><b>Rapides</b><span>Sur place en 30 min en moyenne, partout en Île-de-France.</span></div></li>
 <li>${icon('moon')}<div><b>Disponibles jour et nuit</b><span>Week-end et jours fériés compris.</span></div></li>
 <li>${icon('badge-euro')}<div><b>Prix annoncé avant de partir</b><span>Sans surprise. Nos clients parlent de prix raisonnables.</span></div></li>
@@ -190,7 +201,7 @@ ${ticket()}</div></section>
 <div class="cta-row">${btnUrg()}</div></div></div></section>
 <section class="sec" data-s="zones" aria-labelledby="zones-t"><div class="wrap">
 <div class="head"><span class="eyebrow">Où on intervient</span><h2 id="zones-t" class="h-l">Toute l'Île-de-France en <span class="kw">30 min en moyenne</span></h2><p class="lead">Des dépanneurs répartis dans les 8 départements franciliens. Choisissez votre département ou votre ville.</p></div>
-${deptGrid()}
+${zonesBlock()}
 <h3 class="h-m" style="margin:40px 0 16px">Villes les plus demandées</h3>
 <ul class="towns">${[...TOP, ...CITIES.filter((c) => c.dep === '91').sort(byPopDesc).slice(0, 10), ...CITIES.filter((c) => [15, 16, 17, 18, 19, 20, 13, 12, 11].includes(c.arr))].filter((c, i, a) => a.indexOf(c) === i).map((c) => `<li><a href="${c.url}">${esc(c.label)}</a></li>`).join('')}<li><a href="/zones-intervention/"><b>Toutes les villes →</b></a></li></ul>
 </div></section>
@@ -303,7 +314,7 @@ add({
   desc: `Dépannage pneu à Paris et dans les 8 départements d'Île-de-France : ${CITIES.length} villes desservies, sur place en 30 min en moyenne, 24h/24 et 7j/7.`,
   crumbs: [HOME, ["Zones d'intervention", '/zones-intervention/']],
   body: `${pageHero({ crumbs: [HOME, ["Zones d'intervention", '/zones-intervention/']], eyebrow: "Zones d'intervention", h1: 'Dépannage pneu dans <span class="kw">toute l\'Île-de-France</span>', lead: `Des dépanneurs dans les 8 départements franciliens et ${CITIES.length} villes desservies, sur place en 30 min en moyenne.` })}
-<section class="sec" data-s="zones"><div class="wrap">${deptGrid()}</div></section>
+<section class="sec sec-grid" data-s="zones"><div class="wrap">${zonesBlock()}</div></section>
 ${DEPTS.map((d, i) => `<section class="sec ${i % 2 ? '' : 'sec-alt'}" data-s="zones" style="padding-block:56px"><div class="wrap">
 <div class="head"><h2 class="h-m"><a href="${d.url}" style="text-decoration:none">Dépannage pneu ${esc(d.in)} <span class="kw">(${d.code})</span></a></h2></div>
 <ul class="towns">${citiesOf(d.code).map((c) => `<li><a href="${c.url}">${esc(c.label)}</a></li>`).join('')}</ul></div></section>`).join('')}
@@ -340,6 +351,7 @@ ${d.code !== '75' ? `<details class="faq" style="margin-top:28px;max-width:none"
 <p>MG Dépanne Pneus intervient ${esc(d.note)}. Nos dépanneurs connaissent les grands axes ${esc(d.de)} — ${esc(listFr(d.roads))} — et rejoignent rapidement l'endroit où vous êtes immobilisé.</p>
 <p>Crevaison sur la route, pneu à plat au réveil, pneu abîmé sur un trottoir : on change votre pneu sur place, sans remorquage. Le prix est annoncé au téléphone avant de partir, et vous payez sur place par carte ou en espèces.</p></div>
 <div>${safety()}<div class="cta-row stack">${btnUrg()}${btnWa()}</div></div></div></section>
+<section class="sec sec-grid" data-s="carte"><div class="wrap"><div class="head"><span class="eyebrow">Carte</span><h2 class="h-l">Toute l'Île-de-France, ${esc(d.name)} compris</h2></div>${zonesBlock(d.code)}</div></section>
 ${reviewsSection()}
 ${faqSection(faq, `Dépannage pneu ${esc(d.in)} : vos questions`)}
 ${related('Les autres départements', DEPTS.filter((x) => x !== d).map((x) => [`Dépannage pneu ${x.name} (${x.code})`, x.url]))}
@@ -399,6 +411,7 @@ ${stats()}
 <div>${safety()}<div class="cta-row stack">${btnUrg()}${btnWa()}</div></div></div></section>
 <section class="sec" data-s="etapes"><div class="wrap"><div class="head"><span class="eyebrow">Comment ça marche</span><h2 class="h-l">Pneu crevé à ${esc(c.label)} : 3 étapes</h2></div>${steps(`à ${c.label}`)}</div></section>
 ${reviewsSection(`Avis clients : ${BIZ.rating} sur Google`)}
+<section class="sec sec-grid" data-s="carte"><div class="wrap"><div class="head"><span class="eyebrow">Zone d'intervention</span><h2 class="h-l">${esc(c.label)} et toute l'Île-de-France</h2></div>${zonesBlock(d.code)}</div></section>
 ${shareSection()}
 ${faqSection(faq, `Dépannage pneu à ${esc(c.label)} : vos questions`)}
 ${related(`Autour de ${esc(c.label)}`, [...nb.map((x) => CITIES.find((y) => y.code === x.code)).filter(Boolean).slice(0, 5).map((x) => [`Dépannage pneu ${x.label}`, x.url]), [`Dépannage pneu ${d.in} (${d.code})`, d.url]])}

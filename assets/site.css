@@ -491,3 +491,107 @@ h1,h2,h3{overflow-wrap:break-word}
 .card-cta .btn .i{width:18px;height:18px}
 .card-cta .app{--s:24px}
 .card .more{margin-top:4px}
+
+/* ===================== Finitions « pro » ===================== */
+/* Barre d'infos */
+.infobar{display:none;background:#03060d;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.infobar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:38px}
+.infobar span,.infobar a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.infobar a:hover{color:#fff}
+.infobar .i{width:14px;height:14px;color:var(--red-text)}
+.infobar .dot{width:7px;height:7px}
+.infobar .stars{font-size:12px}
+.infobar .js-call{color:#fff;font-weight:700}
+@media (min-width:980px){.infobar{display:block}}
+
+/* Titres de section : pastille */
+.eyebrow{padding:7px 12px 7px 10px;border-radius:999px;background:rgba(255,176,32,.09);border:1px solid rgba(255,176,32,.22);align-self:flex-start}
+.eyebrow::before{width:6px;height:6px;border-radius:50%}
+.head.center .eyebrow{align-self:center}
+.sec-light .eyebrow,.statement .eyebrow{background:rgba(180,83,9,.07);border-color:rgba(180,83,9,.2)}
+
+/* Fond quadrillé discret */
+.sec-grid,.sec-alt{position:relative;isolation:isolate}
+.sec-grid::before,.sec-alt::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 20%,transparent 75%)}
+.sec-grid::after{content:"";position:absolute;z-index:-1;width:620px;height:620px;left:50%;top:10%;transform:translateX(-50%);background:radial-gradient(circle,rgba(239,43,45,.10),transparent 65%);pointer-events:none}
+
+/* Chiffres clés : carte flottante */
+.stats{background:none;border:0;position:relative;z-index:3}
+.stats-card{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);border:1px solid var(--line-2);border-radius:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.9);overflow:hidden;margin-top:-34px}
+.stats-card li{display:flex;align-items:center;gap:12px;padding:18px 16px;background:none;text-align:left;border-bottom:1px solid var(--line)}
+.stats-card li:nth-child(odd){border-right:1px solid var(--line)}
+.stats-card li:nth-child(n+3){border-bottom:0}
+.stats-card li>span:last-child{display:flex;flex-direction:column;gap:4px}
+.st-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface-3);color:var(--amber)}
+.st-ic .i{width:21px;height:21px}
+.st-ic .app{--s:26px;box-shadow:none}
+.stats-card strong{font-size:clamp(22px,4vw,32px)}
+.stats-card span span{font-size:13px}
+@media (min-width:640px){.stats-card{grid-template-columns:repeat(4,1fr)}.stats-card li{border-bottom:0!important;border-right:1px solid var(--line)}.stats-card li:last-child{border-right:0}}
+@media (min-width:980px){.stats-card{margin-top:-56px}.stats-card li{padding:26px 24px;gap:16px}.st-ic{width:50px;height:50px}}
+.phero+.stats .stats-card{margin-top:-28px}
+
+/* Frise « comment ça marche » */
+.timeline{list-style:none;display:grid;gap:0;counter-reset:t;position:relative}
+.timeline li{position:relative;padding:0 0 32px 72px}
+.timeline li::before{content:"";position:absolute;left:25px;top:52px;bottom:4px;width:2px;background:repeating-linear-gradient(180deg,rgba(239,43,45,.6) 0 8px,transparent 8px 16px)}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:last-child::before{display:none}
+.tl-dot{position:absolute;left:0;top:0;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--red);color:#fff;box-shadow:0 12px 30px -10px var(--red-glow),0 0 0 6px rgba(239,43,45,.12)}
+.tl-dot .i{width:24px;height:24px}
+.tl-n{display:block;font:700 12.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:4px 0 8px}
+.timeline h3{font-size:22px;margin-bottom:6px}
+.timeline p{color:var(--muted);max-width:30em}
+@media (min-width:980px){
+  .timeline{grid-template-columns:repeat(3,1fr);gap:28px}
+  .timeline li{padding:76px 0 0}
+  .timeline li::before{left:64px;right:-28px;top:25px;bottom:auto;width:auto;height:2px;background:repeating-linear-gradient(90deg,rgba(239,43,45,.6) 0 8px,transparent 8px 16px)}
+}
+
+/* Carte de l'Île-de-France */
+.zones-split{display:grid;gap:28px;align-items:center}
+.idf-map svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55))}
+.map-dep path{fill:#1a2744;stroke:#060b16;stroke-width:2;stroke-linejoin:round;transition:fill .25s,transform .25s}
+.map-dep:hover path,.map-dep:focus-visible path{fill:#ef2b2d}
+.map-dep.is-on path{fill:#c81e21}
+.map-dep:focus-visible{outline:none}
+.map-lbl{font:800 22px var(--display);font-stretch:118%;fill:#fff;text-anchor:middle;pointer-events:none}
+.map-lbl.sm{font-size:13px}
+.map-pulse{fill:var(--amber);transform-box:fill-box;transform-origin:center;animation:mpulse 2.6s ease-out infinite;pointer-events:none}
+@keyframes mpulse{0%{opacity:.9;transform:scale(.6)}70%{opacity:0;transform:scale(3.2)}100%{opacity:0}}
+.dep-list{list-style:none;display:grid;gap:8px}
+.dep-list a{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .2s var(--ease),background-color .2s}
+.dep-list a:hover,.dep-list a[aria-current]{border-color:rgba(239,43,45,.55);background:var(--surface-2);transform:translateX(3px)}
+.dep-list b{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(239,43,45,.12);color:var(--red-text);font:800 18px/1 var(--display);font-stretch:118%}
+.dep-list a[aria-current] b{background:var(--red);color:#fff}
+.dep-list span{flex:1;font-weight:700}
+.dep-list small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+.dep-list .i{width:18px;height:18px;color:var(--dim);transition:color .2s,transform .2s}
+.dep-list a:hover .i{color:var(--red-text);transform:translateX(3px)}
+@media (min-width:640px){.dep-list{grid-template-columns:1fr 1fr}}
+@media (min-width:980px){.zones-split{grid-template-columns:1.05fr 1fr;gap:56px}}
+
+/* Arguments en tuiles */
+.ticks.tiles{grid-template-columns:1fr;gap:10px}
+.ticks.tiles li{padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:border-color .2s,transform .2s var(--ease)}
+.ticks.tiles li:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.ticks.tiles .i{width:40px;height:40px;padding:9px;border-radius:11px;background:rgba(239,43,45,.12);color:var(--red-text);margin:0}
+@media (min-width:640px){.ticks.tiles{grid-template-columns:1fr 1fr}.ticks.tiles li:last-child{grid-column:1/-1}}
+
+/* Bloc final avec photo */
+.final{background:#7d0e10}
+.final::before{z-index:-1}
+.final-bg{position:absolute;inset:0;z-index:-2}
+.final-bg img{width:100%;height:100%;object-fit:cover;opacity:.35;mix-blend-mode:luminosity}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 100% at 50% 0%,rgba(239,43,45,.88),rgba(150,16,19,.94) 70%)}
+
+/* Cartes : liseré au survol */
+.card-photo{box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+.card-photo:hover{box-shadow:0 30px 60px -34px rgba(239,43,45,.55),0 0 0 1px rgba(239,43,45,.35)}
+
+/* Pied de page */
+.foot{background:radial-gradient(60% 80% at 0% 0%,rgba(239,43,45,.08),transparent 60%),#04080f}
+.sec-grid{overflow:clip}
+.final-bg img{opacity:.6}
+.final::after{background:radial-gradient(80% 100% at 50% 0%,rgba(239,43,45,.72),rgba(140,14,17,.9) 75%)}
+.stats-card strong{color:#fff}.stats-card span span{color:var(--muted)}
