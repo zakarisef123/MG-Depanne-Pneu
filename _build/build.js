@@ -118,7 +118,7 @@ const shareSection = () => `<section class="sec sec-light" data-s="position" ari
 </div><p class="share-msg" aria-live="polite" style="margin-top:12px"></p></div>
 </div></div></section>`;
 
-const finalCta = (h = 'Pneu crevé maintenant ? Ne restez pas bloqué.', sub = 'On décroche 24h/24, 7j/7') => `<section class="final" data-s="final" aria-labelledby="final-t"><div class="final-bg" aria-hidden="true"><img src="/images/depannage-pneu-essonne-hero-960.webp" alt="" loading="lazy" decoding="async" width="960" height="537"></div><div class="wrap">
+const finalCta = (h = 'Pneu crevé maintenant ? Ne restez pas bloqué.', sub = 'On décroche 24h/24, 7j/7') => `<section class="final" data-s="final" aria-labelledby="final-t"><div class="wrap"><div class="final-bg" aria-hidden="true"><img src="/images/depannage-pneu-essonne-hero-960.webp" alt="" loading="lazy" decoding="async" width="960" height="537"></div>
 <h2 id="final-t">${h}</h2><p>${esc(sub)}</p>
 <a class="btn btn-light btn-xl btn-urg js-call" href="${TEL}"><span class="u1">${icon('phone')}URGENCE PNEU</span><span class="u2">${BIZ.phone}</span></a>
 <p style="font-size:15px;font-weight:500">Prix annoncé avant de partir · CB et espèces</p></div></section>`;
