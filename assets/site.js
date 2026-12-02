@@ -65,6 +65,48 @@
     });
   });
 
+  /* Formulaire de demande : fenêtre, service pré-rempli, position GPS */
+  var dlg = d.getElementById('lead-dialog');
+  function openForm(service, from) {
+    if (!dlg || typeof dlg.showModal !== 'function') { location.href = '/contact/#formulaire'; return; }
+    if (drawer && drawer.classList.contains('open')) setDrawer(false);
+    if (service) { var sel = dlg.querySelector('select[name="Service"]'); if (sel) sel.value = service; }
+    dlg.showModal(); d.body.style.overflow = 'hidden';
+    var f = dlg.querySelector('input[name="Nom"]'); if (f) setTimeout(function () { f.focus(); }, 60);
+    if (typeof gtag === 'function') gtag('event', 'ouverture_formulaire', { send_to: 'G-M64H4GWDD9', link_location: from || 'page' });
+  }
+  if (dlg) {
+    dlg.addEventListener('close', function () { d.body.style.overflow = ''; });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.querySelectorAll('[data-close-form]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
+  }
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-open-form]');
+    if (b) { e.preventDefault(); openForm(b.getAttribute('data-service'), where(b)); return; }
+    // Carte de service : un appui sur la carte (hors liens et boutons) ouvre le formulaire
+    var card = e.target.closest('.card[data-service]');
+    if (card && !e.target.closest('a,button')) openForm(card.getAttribute('data-service'), 'carte_service');
+  });
+  d.querySelectorAll('[data-lead-form]').forEach(function (form) {
+    var pg = form.querySelector('[data-page]'); if (pg) pg.value = location.href;
+    form.addEventListener('submit', function () {
+      var btn = form.querySelector('.f-submit'); if (btn) { btn.disabled = true; btn.textContent = 'Envoi en cours…'; }
+      if (typeof gtag === 'function') gtag('event', 'envoi_formulaire_clic', { send_to: 'G-M64H4GWDD9', transport_type: 'beacon' });
+    });
+  });
+  d.querySelectorAll('.f-geo').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var input = d.getElementById(b.getAttribute('data-geo')), msg = b.closest('.f-field').querySelector('.f-geo-msg');
+      if (!navigator.geolocation) { msg.textContent = 'Position non disponible sur cet appareil.'; return; }
+      msg.textContent = 'Localisation en cours…';
+      navigator.geolocation.getCurrentPosition(function (p) {
+        var lat = p.coords.latitude.toFixed(6), lng = p.coords.longitude.toFixed(6);
+        input.value = (input.value ? input.value + ' — ' : '') + 'Position GPS : https://maps.google.com/?q=' + lat + ',' + lng;
+        msg.textContent = 'Position ajoutée. Précisez un repère si besoin.';
+      }, function () { msg.textContent = 'Position refusée : tapez votre adresse.'; }, { enableHighAccuracy: true, timeout: 9000 });
+    });
+  });
+
   /* Mesure Google Ads / GA4 */
   var ADS = { clic_appel: 'AW-18088033315/5aAmCJSOtrodEKP4hbFD', clic_whatsapp: 'AW-18088033315/yWZlCK-dtrodEKP4hbFD' };
   function where(a) {
