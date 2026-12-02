@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 126" role="img" aria-label="MG Dépannage Pneu"><title>MG Dépannage Pneu</title><defs><clipPath id="lgc"><rect x="0" y="0" width="94" height="124"/></clipPath></defs>
+<g clip-path="url(#lgc)" fill="none">
+<circle cx="98" cy="66" r="50" stroke="#fff" stroke-width="24"/>
+<circle cx="98" cy="66" r="50" stroke="#060b16" stroke-width="26" stroke-dasharray="2.2 7.2"/>
+<circle cx="98" cy="66" r="44" stroke="#fff" stroke-width="11"/>
+<circle cx="98" cy="66" r="33" stroke="#fff" stroke-width="3"/>
+</g>
+<path d="M40 22 C 92 2, 175 4, 218 17" fill="none" stroke="#e4161b" stroke-width="5" stroke-linecap="round"/>
+<g transform="skewX(-14)" font-family="Archivo,'Arial Black',Arial,sans-serif" font-weight="900" font-stretch="112%">
+<text x="108" y="72" font-size="60" fill="#e4161b" stroke="#fff" stroke-width="2.2" paint-order="stroke" letter-spacing="-2">MG</text>
+<text x="104" y="98" font-size="23" fill="#fff" letter-spacing=".3">DÉPANNAGE</text>
+<text x="200" y="120" font-size="24" fill="#e4161b">PNEU</text>
+</g>
+<path d="M98 109 H 172" stroke="#e4161b" stroke-width="5" stroke-linecap="round"/></svg>
