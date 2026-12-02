@@ -87,7 +87,7 @@ function footer(topCities) {
 </div>
 <div class="foot-bottom"><span>© ${new Date().getFullYear()} ${BIZ.name} · Dépannage pneu 24h/24 en Île-de-France<br><small>${CREDITS}</small></span><span><a href="/tarifs/">Tarifs</a> · <a href="/avis-clients/">Avis</a> · <a href="/faq/">FAQ</a> · <a href="/contact/">Contact</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/plan-du-site/">Plan du site</a></span></div>
 </div></footer>
-<nav class="callbar" aria-label="Appel rapide">${btnUrg(BIZ.phone)}<a class="btn btn-wa js-wa" href="${waHref()}" target="_blank" rel="noopener">${app('wa')}WhatsApp</a></nav>`;
+<nav class="callbar" aria-label="Appel rapide">${btnUrg(BIZ.phone)}<a class="btn btn-wa js-wa" href="${waHref()}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">${app('wa')}<span class="wa-l">WhatsApp</span></a></nav>`;
 }
 
 function layout(p, ctx) {

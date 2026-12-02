@@ -42,7 +42,8 @@
   /* Moment typographique : se révèle une fois quand il entre à l'écran */
   var st = d.querySelector('.st-big');
   if (st && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { st.classList.add('on'); io.disconnect(); } }, { threshold: .35 });
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { st.classList.add('on'); io.disconnect(); } }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+    setTimeout(function () { st.classList.add('on'); }, 4000);
     io.observe(st);
   } else if (st) st.classList.add('on');
 
