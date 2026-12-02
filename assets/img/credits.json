@@ -1,0 +1,95 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f128169522.webp",
+   "files": [
+    "photo-f128169522-500.webp",
+    "photo-f128169522-960.webp",
+    "photo-f128169522.webp"
+   ],
+   "id": "f128169522",
+   "alt": "Tayar Goodyear pancit",
+   "by": "Encik Tekateki",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tayar_Goodyear_pancit.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f58857987.webp",
+   "files": [
+    "photo-f58857987-500.webp",
+    "photo-f58857987-960.webp",
+    "photo-f58857987.webp"
+   ],
+   "id": "f58857987",
+   "alt": "Changing car tire 20170513 01",
+   "by": "Santeri Viinamäki",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Changing_car_tire_20170513_01.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f28901348.webp",
+   "files": [
+    "photo-f28901348-500.webp",
+    "photo-f28901348-960.webp",
+    "photo-f28901348.webp"
+   ],
+   "id": "f28901348",
+   "alt": "Porsche Tire Pressure Gauge (9207945919)",
+   "by": "Antti",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Porsche_Tire_Pressure_Gauge_(9207945919).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f92354250.webp",
+   "files": [
+    "photo-f92354250-500.webp",
+    "photo-f92354250-960.webp",
+    "photo-f92354250.webp"
+   ],
+   "id": "f92354250",
+   "alt": "Spare Tyre (27349530)",
+   "by": "Paul Downey from Berkhamsted, UK",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Spare_Tyre_(27349530).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f192003626.webp",
+   "files": [
+    "photo-f192003626-500.webp",
+    "photo-f192003626-960.webp",
+    "photo-f192003626.webp"
+   ],
+   "id": "f192003626",
+   "alt": "Compressor Tire Pump Tyre Pump Edited 2020 (49906791062)",
+   "by": "Tool Dude8mm",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Compressor_Tire_Pump_Tyre_Pump_Edited_2020_(49906791062).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f122572690.webp",
+   "files": [
+    "photo-f122572690-500.webp",
+    "photo-f122572690-960.webp",
+    "photo-f122572690.webp"
+   ],
+   "id": "f122572690",
+   "alt": "KSRTC Flat tire",
+   "by": "Vis M",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:KSRTC_Flat_tire.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

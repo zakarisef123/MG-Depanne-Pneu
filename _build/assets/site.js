@@ -39,14 +39,12 @@
   }
   if (live) { tick(); setInterval(tick, 30000); }
 
-  /* Apparition au scroll */
-  var els = d.querySelectorAll('.rv-in');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-    els.forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
-  } else els.forEach(function (el) { el.classList.add('on'); });
+  /* Moment typographique : se révèle une fois quand il entre à l'écran */
+  var st = d.querySelector('.st-big');
+  if (st && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { st.classList.add('on'); io.disconnect(); } }, { threshold: .35 });
+    io.observe(st);
+  } else if (st) st.classList.add('on');
 
   /* Envoi de la position GPS sur WhatsApp */
   var WA = 'https://wa.me/33748488744?text=';

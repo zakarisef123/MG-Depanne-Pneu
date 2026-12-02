@@ -2,12 +2,15 @@
 const { BIZ, SERVICES, DEPTS } = require('./business');
 const { esc, icon, app, TEL, waHref, btnUrg } = require('./ui');
 
+// Photos : celles de MG Dépanne Pneus (images/) + 3 photos libres Wikimedia (assets/img/, crédits en pied de page)
 const IMG = {
-  'depannage-pneu-essonne-hero-960': [960, 537],
-  'depannage-pneu-essonne-hero-1344': [1344, 752],
-  'pneu-creve-nuit-route-mouillee': [900, 678],
-  'technicien-depannage-pneu-sur-place': [720, 900],
+  'depannage-pneu-essonne-hero-960': { src: '/images/depannage-pneu-essonne-hero-960.webp', w: 960, h: 537, srcset: '/images/depannage-pneu-essonne-hero-960.webp 960w, /images/depannage-pneu-essonne-hero-1344.webp 1344w' },
+  'pneu-creve-nuit-route-mouillee': { src: '/images/pneu-creve-nuit-route-mouillee.webp', w: 900, h: 678 },
+  'technicien-depannage-pneu-sur-place': { src: '/images/technicien-depannage-pneu-sur-place.webp', w: 720, h: 900 },
+  'roue-sur-cric': { src: '/assets/img/photo-f58857987-960.webp', w: 960, h: 540, srcset: '/assets/img/photo-f58857987-500.webp 500w, /assets/img/photo-f58857987-960.webp 960w, /assets/img/photo-f58857987.webp 1280w' },
 };
+const CREDITS = 'Photo de détail : Santeri Viinamäki (CC BY-SA 4.0), via Wikimedia Commons.';
+const LOGO = (cls = '') => `<svg class="logo-mark${cls}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ef2b2d"/><circle cx="20" cy="20" r="19" fill="none" stroke="#060b16" stroke-width="2.4" stroke-dasharray="2 3.2" opacity=".55"/><circle cx="20" cy="20" r="9.5" fill="#060b16"/><circle cx="20" cy="20" r="3.4" fill="#fff"/><path d="M20 10.5v3M20 26.5v3M10.5 20h3M26.5 20h3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><span class="logo-t"><b>MG</b><span>Dépanne<br>Pneus</span></span>`;
 
 function orgSchema() {
   return {
@@ -15,7 +18,7 @@ function orgSchema() {
     '@type': 'AutoRepair',
     '@id': `${BIZ.domain}/#entreprise`,
     name: BIZ.name,
-    description: "Dépanneur pneu mobile dans toute l'Île-de-France, sur place en 30 min en moyenne, 24h/24 et 7j/7 : réparation de crevaison, changement de pneu, pose de roue de secours, gonflage et contrôle de pression.",
+    description: "Dépanneur pneu mobile dans toute l'Île-de-France, sur place en 30 min en moyenne, 24h/24 et 7j/7 : changement de pneu sur place, à domicile, au travail ou au bord de la route.",
     telephone: BIZ.phoneIntl,
     url: `${BIZ.domain}/`,
     image: [`${BIZ.domain}/images/mg-depanne-pneus-og.jpg`, `${BIZ.domain}/images/depannage-pneu-essonne-hero-1344.webp`],
@@ -51,7 +54,7 @@ function header(active) {
   const zoneMenu = DEPTS.map((d) => `<a href="/depannage-pneu-${d.slugBase}/"><span class="ic">${icon('map-pin')}</span><span><b>${esc(d.name)} (${d.code})</b><small>Dépannage pneu ${esc(d.in.replace(/^(dans |en |à )/, ''))}</small></span></a>`).join('');
   return `<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="hdr" id="hdr"><div class="wrap">
-<a class="logo" href="/" aria-label="${BIZ.name} — accueil"><img src="/images/logo-mg-depanne-pneus.svg" width="140" height="41" alt="${BIZ.name}"></a>
+<a class="logo" href="/" aria-label="${BIZ.name} — accueil">${LOGO()}</a>
 <nav class="nav" aria-label="Navigation principale">
 <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true"${active === 'services' ? ' aria-current="page"' : ''}>Services${icon('chevron-down')}</button><div class="menu">${svcMenu}<a class="all" href="/services/">Tous nos services</a></div></div>
 <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true"${active === 'zones' ? ' aria-current="page"' : ''}>Zones${icon('chevron-down')}</button><div class="menu zones">${zoneMenu}<a class="all" href="/zones-intervention/">Toutes les villes</a></div></div>
@@ -62,7 +65,7 @@ function header(active) {
 <button class="burger" type="button" aria-label="Ouvrir le menu" aria-controls="drawer" aria-expanded="false" data-open>${icon('menu')}</button></div>
 </div></header>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
-<div class="drawer-top"><a class="logo" href="/"><img src="/images/logo-mg-depanne-pneus.svg" width="118" height="35" alt="${BIZ.name}"></a><button class="burger" type="button" aria-label="Fermer le menu" data-close>${icon('x')}</button></div>
+<div class="drawer-top"><a class="logo" href="/" aria-label="${BIZ.name} — accueil">${LOGO()}</a><button class="burger" type="button" aria-label="Fermer le menu" data-close>${icon('x')}</button></div>
 <div class="drawer-body">
 <h3>Nos services</h3><ul>${SERVICES.map((s) => `<li><a href="/${s.slug}/"><span class="ic">${icon(s.icon)}</span>${esc(s.name)}</a></li>`).join('')}<li><a href="/pneu-creve-que-faire/"><span class="ic">${icon('triangle-alert')}</span>Pneu crevé : que faire ?</a></li></ul>
 <h3>Zones d'intervention</h3><div class="dep-grid">${DEPTS.map((d) => `<a href="/depannage-pneu-${d.slugBase}/">${esc(d.name)} (${d.code})</a>`).join('')}</div>
@@ -75,14 +78,14 @@ function header(active) {
 function footer(topCities) {
   return `<footer class="foot"><div class="wrap">
 <div class="foot-grid">
-<div class="foot-brand"><img src="/images/logo-mg-depanne-pneus.svg" width="150" height="44" alt="${BIZ.name}" loading="lazy">
+<div class="foot-brand"><a class="logo" href="/" aria-label="${BIZ.name} — accueil">${LOGO()}</a>
 <p>Dépanneur pneu mobile dans toute l'Île-de-France, 24h/24 et 7j/7. Sur place en 30 min en moyenne. Prix annoncé avant de partir.</p>
 <a class="btn btn-call js-call" href="${TEL}">${icon('phone')}${BIZ.phone}</a></div>
 <div><h4>Services</h4><ul>${SERVICES.map((s) => `<li><a href="/${s.slug}/">${esc(s.name)}</a></li>`).join('')}<li><a href="/pneu-creve-que-faire/">Pneu crevé : que faire ?</a></li></ul></div>
 <div><h4>Départements</h4><ul>${DEPTS.map((d) => `<li><a href="/depannage-pneu-${d.slugBase}/">Dépannage pneu ${esc(d.name)} (${d.code})</a></li>`).join('')}</ul></div>
 <div><h4>Villes</h4><ul>${topCities.map((c) => `<li><a href="/${c.slug}/">${esc(c.label)}</a></li>`).join('')}<li><a href="/zones-intervention/"><b>Toutes les villes →</b></a></li></ul></div>
 </div>
-<div class="foot-bottom"><span>© ${new Date().getFullYear()} ${BIZ.name} · Dépannage pneu 24h/24 en Île-de-France</span><span><a href="/tarifs/">Tarifs</a> · <a href="/avis-clients/">Avis</a> · <a href="/faq/">FAQ</a> · <a href="/contact/">Contact</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/plan-du-site/">Plan du site</a></span></div>
+<div class="foot-bottom"><span>© ${new Date().getFullYear()} ${BIZ.name} · Dépannage pneu 24h/24 en Île-de-France<br><small>${CREDITS}</small></span><span><a href="/tarifs/">Tarifs</a> · <a href="/avis-clients/">Avis</a> · <a href="/faq/">FAQ</a> · <a href="/contact/">Contact</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/plan-du-site/">Plan du site</a></span></div>
 </div></footer>
 <nav class="callbar" aria-label="Appel rapide">${btnUrg(BIZ.phone)}<a class="btn btn-wa js-wa" href="${waHref()}" target="_blank" rel="noopener">${app('wa')}WhatsApp</a></nav>`;
 }

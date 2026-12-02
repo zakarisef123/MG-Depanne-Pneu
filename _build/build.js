@@ -57,9 +57,9 @@ const linkCity = (x) => {
 const v = crypto.createHash('md5').update(fs.readFileSync(path.join(__dirname, 'assets', 'site.css')) + fs.readFileSync(path.join(__dirname, 'assets', 'site.js'))).digest('hex').slice(0, 8);
 const ctx = { v, topCities: TOP.map((c) => ({ slug: c.slug, label: `Dépannage pneu ${c.label}` })) };
 
-const img = (name, alt, { eager = false, cls = '' } = {}) => {
-  const [w, h] = IMG[name];
-  return `<img${cls ? ` class="${cls}"` : ''} src="/images/${name}.webp" width="${w}" height="${h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+const img = (name, alt, { eager = false, cls = '', sizes = '(min-width: 980px) 50vw, 100vw' } = {}) => {
+  const m = IMG[name];
+  return `<img${cls ? ` class="${cls}"` : ''} src="${m.src}"${m.srcset ? ` srcset="${m.srcset}" sizes="${sizes}"` : ''} width="${m.w}" height="${m.h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 };
 
 const stats = () => `<section class="stats" aria-label="${BIZ.name} en chiffres"><div class="wrap"><ul>
@@ -69,29 +69,29 @@ const stats = () => `<section class="stats" aria-label="${BIZ.name} en chiffres"
 <li><strong>30 min</strong><span>en moyenne sur place</span></li></ul></div></section>`;
 
 function pageHero({ crumbs, eyebrow, h1, lead, image = 'depannage-pneu-essonne-hero-960', alt = '', chips = true }) {
-  return `<section class="phero" data-s="hero"><div class="phero-media">${img(image, alt || h1, { eager: true })}</div>
-<div class="wrap">${crumbsHtml(crumbs)}<div class="phero-inner">
+  return `<section class="phero" data-s="hero">
+<div class="wrap">${crumbsHtml(crumbs)}<div class="phero-grid"><div class="phero-inner enter">
 ${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ''}
 <h1>${h1}</h1>
 <p class="lead">${lead}</p>
 <p class="live"><span class="dot" aria-hidden="true"></span><span>Un dépanneur est disponible maintenant</span></p>
 <div class="cta-row">${btnUrg('Appeler le ' + BIZ.phone, 'pulse')}${btnWa()}</div>
 ${chips ? `<ul class="chips"><li>${icon('zap')}Départ immédiat</li><li>${icon('badge-euro')}Prix annoncé avant</li><li>${icon('credit-card')}CB et espèces</li></ul>` : ''}
-</div></div></section>`;
+</div><figure class="phero-photo enter-photo">${img(image, alt || h1.replace(/<[^>]+>/g, ''), { eager: true })}<span class="phero-badge">${app('google')}<span><b>${BIZ.rating} ★★★★★</b><small>${BIZ.reviews} avis Google</small></span></span></figure></div></div></section>`;
 }
 
 function serviceCards(dept, city) {
   return `<ul class="cards">${SERVICES.map((s) => {
     const href = dept ? `/${s.slug}-${dept.slugBase}/` : `/${s.slug}/`;
     const where = city ? ` à ${city.label}` : dept ? ` ${dept.in}` : '';
-    return `<li class="rv-in"><a class="card" href="${href}"><span class="ic">${icon(s.icon)}</span><h3>${esc(s.name)}${esc(where)}</h3><p>${esc(s.pitch)}</p><span class="more">En savoir plus${icon('arrow-right')}</span></a></li>`;
+    return `<li><a class="card card-photo" href="${href}"><span class="card-img">${img(s.img, s.alt, { sizes: '(min-width: 980px) 380px, (min-width: 640px) 50vw, 100vw' })}</span><span class="card-body"><span class="ic">${icon(s.icon)}</span><h3>${esc(s.name)}${esc(where)}</h3><p>${esc(s.pitch)}</p><span class="more">En savoir plus${icon('arrow-right')}</span></span></a></li>`;
   }).join('')}</ul>`;
 }
 
 const steps = (place = 'là où vous êtes') => `<ol class="steps">
 <li class="step rv-in"><span class="ic">${icon('phone-call')}</span><h3>Vous appelez</h3><p>On décroche tout de suite, jour et nuit. Envoyez votre position sur WhatsApp en un geste.</p></li>
 <li class="step rv-in"><span class="ic">${icon('badge-euro')}</span><h3>Prix et heure d'arrivée annoncés</h3><p>Avant de partir. Vous savez tout, sans mauvaise surprise.</p></li>
-<li class="step rv-in"><span class="ic">${icon('wrench')}</span><h3>On répare, vous repartez</h3><p>Sur place, ${esc(place)}. Sans remorquage, sans garage.</p></li></ol>`;
+<li class="step rv-in"><span class="ic">${icon('wrench')}</span><h3>On change le pneu, vous repartez</h3><p>Sur place, ${esc(place)}. Sans remorquage, sans garage.</p></li></ol>`;
 
 const reviewsSection = (title = `Avis clients : ${BIZ.rating} sur Google`) => `<section class="sec sec-light" data-s="avis" aria-labelledby="avis-t"><div class="wrap">
 <span class="eyebrow">Ce que disent nos clients</span>
@@ -139,7 +139,7 @@ add({
   path: '/', active: 'home',
   title: 'Dépannage Pneu 24h/24 Île-de-France – 30 min en moyenne | MG Dépanne Pneus',
   ogTitle: 'Pneu crevé en Île-de-France ? Dépannage pneu 24h/24 – MG Dépanne Pneus',
-  desc: 'Pneu crevé ? Dépannage pneu sur place partout en Île-de-France : 30 min en moyenne, 24h/24 et 7j/7. Crevaison, changement de pneu, roue de secours. Prix annoncé avant de partir. ★ 5,0 sur Google.',
+  desc: 'Pneu crevé ? Dépannage pneu sur place partout en Île-de-France : 30 min en moyenne, 24h/24 et 7j/7. Changement de pneu sur place, à domicile ou au bord de la route. Prix annoncé avant de partir. ★ 5,0 sur Google.',
   crumbs: [HOME],
   preload: `<link rel="preload" as="image" href="/images/depannage-pneu-essonne-hero-mobile-600.webp" media="(max-width: 767px)" imagesrcset="/images/depannage-pneu-essonne-hero-mobile-600.webp 600w, /images/depannage-pneu-essonne-hero-mobile-896.webp 896w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" href="/images/depannage-pneu-essonne-hero-1344.webp" media="(min-width: 768px)" imagesrcset="/images/depannage-pneu-essonne-hero-960.webp 960w, /images/depannage-pneu-essonne-hero-1344.webp 1344w" imagesizes="100vw" fetchpriority="high">`,
@@ -148,10 +148,10 @@ add({
 <picture class="hero-media"><source media="(min-width: 768px)" srcset="/images/depannage-pneu-essonne-hero-960.webp 960w, /images/depannage-pneu-essonne-hero-1344.webp 1344w" sizes="100vw" width="1344" height="752">
 <img src="/images/depannage-pneu-essonne-hero-mobile-600.webp" srcset="/images/depannage-pneu-essonne-hero-mobile-600.webp 600w, /images/depannage-pneu-essonne-hero-mobile-896.webp 896w" sizes="100vw" width="896" height="1120" fetchpriority="high" decoding="async" alt="Dépannage pneu crevé en bord de route en Île-de-France : camion MG Dépanne Pneus gyrophare allumé, technicien en gilet haute visibilité changeant une roue"></picture>
 <span class="beacon" aria-hidden="true"></span>
-<div class="wrap"><div class="hero-inner">
+<div class="wrap"><div class="hero-inner enter">
 <a class="g-badge" href="${BIZ.maps}" target="_blank" rel="noopener" aria-label="Note ${BIZ.rating} sur 5, ${BIZ.reviews} avis Google : voir la fiche">${app('google')}<span class="stars" aria-hidden="true">★★★★★</span><span>${BIZ.rating} · ${BIZ.reviews} avis Google</span></a>
-<h1 id="h1">Pneu crevé en <span class="kw">Île-de-France</span> ? On arrive en <span class="kw nowrap">30 min.</span></h1>
-<p class="lead">Dépannage pneu sur place, 24h/24 et 7j/7, dans toute l'Île-de-France : réparation de crevaison, changement de pneu, roue de secours. Sans remorquage.</p>
+<h1 id="h1">Pneu crevé en <span class="kw nowrap">Île-de-France</span> ? On arrive en <span class="kw nowrap">30 min.</span></h1>
+<p class="lead">Dépannage pneu sur place, 24h/24 et 7j/7, dans toute l'Île-de-France : on change votre pneu là où vous êtes. Sans remorquage.</p>
 <p class="live"><span class="dot" aria-hidden="true"></span><span id="live-text">Un dépanneur est disponible maintenant</span></p>
 <div class="cta-row">${btnUrg('Appeler le ' + BIZ.phone, 'pulse')}${btnWa()}</div>
 <ul class="chips"><li>${icon('zap')}Départ immédiat</li><li>${icon('badge-euro')}Prix annoncé avant</li><li>${icon('credit-card')}CB et espèces</li></ul>
@@ -160,6 +160,10 @@ ${stats()}
 <section class="sec" data-s="services" aria-labelledby="svc-t"><div class="wrap">
 <div class="head"><span class="eyebrow">Nos interventions</span><h2 id="svc-t" class="h-l">Dépannage pneu sur place, <span class="kw">sans remorquage</span></h2><p class="lead">Pour les voitures particulières, là où vous êtes : sur la route, un parking, devant chez vous ou au travail.</p></div>
 ${serviceCards()}</div></section>
+<section class="statement" data-s="statement" aria-labelledby="st-t"><div class="wrap">
+<h2 id="st-t" class="st-big"><span>On décroche.</span><span>On arrive.</span><span class="kw">On change.</span></h2>
+<ul class="st-facts"><li><b>30 min</b><span>en moyenne pour arriver, partout en Île-de-France</span></li><li><b>24h/24</b><span>nuit, week-end et jours fériés compris</span></li><li><b>5,0 ★</b><span>sur Google, ${BIZ.reviews} avis clients</span></li></ul>
+</div></section>
 <div class="hazard" aria-hidden="true"></div>
 <section class="sec sec-alt" data-s="etapes" aria-labelledby="how-t"><div class="wrap">
 <div class="split"><figure class="media rv-in" style="margin:0;aspect-ratio:4/3">${img('pneu-creve-nuit-route-mouillee', 'Pneu crevé à plat sur une route mouillée la nuit : dépannage crevaison de nuit en Île-de-France')}</figure>
@@ -172,13 +176,13 @@ ${reviewsSection()}
 <div class="cta-row stack">${btnUrg('Demander le prix · ' + BIZ.phone)}<a class="btn btn-ghost" href="/tarifs/">Comment est calculé le prix ?${icon('arrow-right')}</a></div></div>
 ${ticket()}</div></section>
 <section class="sec sec-alt" data-s="pourquoi" aria-labelledby="why-t"><div class="wrap split r">
-<figure class="media rv-in" style="margin:0;aspect-ratio:4/5">${img('technicien-depannage-pneu-sur-place', "Technicien MG Dépanne Pneus en gilet haute visibilité avec une clé à choc à côté d'une voiture : changement de pneu à domicile")}<figcaption>Intervention sur place, outillage professionnel</figcaption></figure>
+<figure class="media rv-in" style="margin:0;aspect-ratio:4/5">${img('technicien-depannage-pneu-sur-place', "Technicien MG Dépanne Pneus en gilet haute visibilité avec une clé à choc à côté d'une voiture : changement de pneu à domicile")}</figure>
 <div><div class="head"><span class="eyebrow">Pourquoi nous appeler</span><h2 id="why-t" class="h-l">Le dépanneur pneu mobile de l'Île-de-France</h2></div>
 <ul class="ticks">
 <li>${icon('zap')}<div><b>Rapides</b><span>Sur place en 30 min en moyenne, partout en Île-de-France.</span></div></li>
 <li>${icon('moon')}<div><b>Disponibles jour et nuit</b><span>Week-end et jours fériés compris.</span></div></li>
 <li>${icon('badge-euro')}<div><b>Prix annoncé avant de partir</b><span>Sans surprise. Nos clients parlent de prix raisonnables.</span></div></li>
-<li>${icon('wrench')}<div><b>Réparation sur place</b><span>Pas de remorquage, pas de garage, pas de journée perdue.</span></div></li>
+<li>${icon('wrench')}<div><b>Pneu changé sur place</b><span>Pas de remorquage, pas de garage, pas de journée perdue.</span></div></li>
 <li>${icon('credit-card')}<div><b>Paiement sur place</b><span>Carte bancaire ou espèces.</span></div></li></ul>
 <div class="cta-row">${btnUrg()}</div></div></div></section>
 <section class="sec" data-s="zones" aria-labelledby="zones-t"><div class="wrap">
@@ -192,7 +196,7 @@ ${faqSection(GENERAL_FAQ.slice(0, 6), 'Questions fréquentes sur le dépannage p
 <section class="sec sec-alt" data-s="apropos" aria-labelledby="about-t"><div class="wrap"><div class="prose">
 <span class="eyebrow">À propos</span><h2 id="about-t" class="h-l" style="margin-top:0">MG Dépanne Pneus, dépanneur pneu mobile en Île-de-France</h2>
 <p>MG Dépanne Pneus est un dépanneur pneu mobile avec des dépanneurs dans toute l'Île-de-France, disponible 24h/24 et 7j/7. Il est sur place en 30 minutes en moyenne, à Paris, dans les Hauts-de-Seine, la Seine-Saint-Denis, le Val-de-Marne, l'Essonne, la Seine-et-Marne, les Yvelines et le Val-d'Oise.</p>
-<p>Il intervient sur la route, sur un parking, à domicile ou au travail pour la <a href="/reparation-crevaison/">réparation de crevaison</a>, le <a href="/changement-pneu/">changement de pneu</a>, la <a href="/pose-roue-de-secours/">pose de roue de secours</a> et le <a href="/gonflage-pneu/">gonflage des pneus</a>. Le prix est annoncé au téléphone avant de partir. Paiement par carte ou en espèces. Téléphone : <a class="js-call nowrap" href="${TEL}">${BIZ.phone}</a>.</p>
+<p>Il intervient sur la route, sur un parking, à domicile ou au travail pour le <a href="/changement-pneu/">changement de pneu</a>, de jour comme de nuit (<a href="/depannage-pneu-24h/">dépannage pneu 24h/24</a>) et <a href="/depannage-pneu-domicile/">à domicile</a>. Le prix est annoncé au téléphone avant de partir. Paiement par carte ou en espèces. Téléphone : <a class="js-call nowrap" href="${TEL}">${BIZ.phone}</a>.</p>
 </div></div></section>
 ${finalCta()}`,
 });
@@ -213,9 +217,9 @@ ${PAY}</div></div>`;
 add({
   path: '/services/', active: 'services',
   title: 'Nos services de dépannage pneu sur place en Île-de-France | MG Dépanne Pneus',
-  desc: 'Réparation de crevaison, changement de pneu, pose de roue de secours, gonflage, dépannage 24h/24 et à domicile : tous nos services de dépannage pneu en Île-de-France.',
+  desc: 'Changement de pneu sur place, dépannage pneu 24h/24 et à domicile : tous nos services de dépannage pneu en Île-de-France.',
   crumbs: [HOME, ['Services', '/services/']],
-  body: `${pageHero({ crumbs: [HOME, ['Services', '/services/']], eyebrow: 'Nos services', h1: 'Tous nos services de <span class="kw">dépannage pneu</span>', lead: "Un dépanneur pneu mobile, c'est un atelier sur roues : on répare, on change, on gonfle — sur place, partout en Île-de-France, 24h/24." })}
+  body: `${pageHero({ crumbs: [HOME, ['Services', '/services/']], eyebrow: 'Nos services', h1: 'Tous nos services de <span class="kw">dépannage pneu</span>', lead: "Un dépanneur pneu mobile, c\'est un atelier sur roues : on change votre pneu sur place, de jour comme de nuit, partout en Île-de-France." })}
 ${stats()}
 <section class="sec" data-s="services"><div class="wrap">${serviceCards()}</div></section>
 <section class="sec sec-alt" data-s="etapes"><div class="wrap"><div class="head"><span class="eyebrow">Comment ça marche</span><h2 class="h-l">Trois étapes, zéro garage</h2></div>${steps()}</div></section>
@@ -310,14 +314,14 @@ for (const d of DEPTS) {
   const crumbs = [HOME, ["Zones d'intervention", '/zones-intervention/'], [`${d.name} (${d.code})`, d.url]];
   const faq = [
     [`Intervenez-vous dans tout le département ${d.code} ?`, `Oui. Nos dépanneurs interviennent ${d.note}, sur place en 30 minutes en moyenne, 24h/24 et 7j/7.`],
-    [`Quels services proposez-vous ${d.in} ?`, `Réparation de crevaison, changement de pneu, pose de roue de secours, gonflage et contrôle de pression, sur la route, sur un parking, à domicile ou au travail.`],
+    [`Quels services proposez-vous ${d.in} ?`, `Le changement de pneu sur place, 24h/24, sur la route, sur un parking, à domicile ou au travail.`],
     [`Intervenez-vous sur ${d.roads[0].replace(/^l'|^la |^le |^les /, (m) => m)} ?`, `Sur les autoroutes et voies rapides concédées, la loi impose le dépanneur agréé : utilisez la borne d'appel orange. Dès que vous êtes sur une route classique ${d.in}, on intervient.`],
     ...GENERAL_FAQ.slice(1, 4),
   ];
   add({
     path: d.url, active: 'zones',
     title: `Dépannage pneu ${d.name} (${d.code}) 24h/24 – 30 min | MG Dépanne Pneus`,
-    desc: `Pneu crevé ${d.in} (${d.code}) ? Dépannage pneu sur place en 30 min en moyenne, 24h/24 et 7j/7, dans ${allNames.length > 20 ? 'toutes les communes' : 'tous les arrondissements'}. Crevaison, changement de pneu, roue de secours. ☎ ${BIZ.phone}`,
+    desc: `Pneu crevé ${d.in} (${d.code}) ? Dépannage pneu sur place en 30 min en moyenne, 24h/24 et 7j/7, dans ${allNames.length > 20 ? 'toutes les communes' : 'tous les arrondissements'}. Changement de pneu sur place. ☎ ${BIZ.phone}`,
     crumbs,
     schema: [faqSchema(faq), { '@context': 'https://schema.org', '@type': 'Service', name: `Dépannage pneu ${d.name}`, serviceType: 'Dépannage pneu', provider: { '@id': `${BIZ.domain}/#entreprise` }, areaServed: { '@type': 'AdministrativeArea', name: `${d.name} (${d.code})` }, url: BIZ.domain + d.url }],
     body: `${pageHero({ crumbs, eyebrow: `Département ${d.code}`, h1: `Dépannage pneu <span class="kw">${esc(d.in)} (${d.code})</span>`, lead: `Pneu crevé ${esc(d.in)} ? Un dépanneur pneu mobile arrive en 30 min en moyenne, ${esc(d.note)}. 24h/24, 7j/7.` })}
@@ -331,7 +335,7 @@ ${d.code !== '75' ? `<details class="faq" style="margin-top:28px;max-width:none"
 <section class="sec" data-s="contenu"><div class="wrap split">
 <div class="prose"><span class="eyebrow">${esc(d.name)}</span><h2 class="h-l" style="margin-top:0">Votre dépanneur pneu ${esc(d.in)}</h2>
 <p>MG Dépanne Pneus intervient ${esc(d.note)}. Nos dépanneurs connaissent les grands axes ${esc(d.de)} — ${esc(listFr(d.roads))} — et rejoignent rapidement l'endroit où vous êtes immobilisé.</p>
-<p>Crevaison sur la route, pneu à plat au réveil, roue abîmée sur un trottoir : on répare sur place quand c'est possible, sinon on change le pneu ou on monte votre roue de secours. Le prix est annoncé au téléphone avant de partir, et vous payez sur place par carte ou en espèces.</p></div>
+<p>Crevaison sur la route, pneu à plat au réveil, pneu abîmé sur un trottoir : on change votre pneu sur place, sans remorquage. Le prix est annoncé au téléphone avant de partir, et vous payez sur place par carte ou en espèces.</p></div>
 <div>${safety()}<div class="cta-row stack">${btnUrg()}${btnWa()}</div></div></div></section>
 ${reviewsSection()}
 ${faqSection(faq, `Dépannage pneu ${esc(d.in)} : vos questions`)}
@@ -344,9 +348,9 @@ ${finalCta(`Pneu crevé ${esc(d.in)} ? On arrive en 30 min.`)}`,
 const INTRO = [
   (c) => `Pneu crevé à ${c.label} ? Restez en sécurité : un dépanneur pneu mobile se met en route dès votre appel et arrive en 30 minutes en moyenne, de jour comme de nuit.`,
   (c) => `À ${c.label} (${c.cp[0]}), une crevaison ne vous immobilise plus des heures : nos dépanneurs interviennent sur place, 24h/24 et 7j/7, sans remorquage.`,
-  (c) => `Bloqué à ${c.label} avec un pneu à plat ? On vient à vous — au bord de la route, sur un parking, devant chez vous ou au travail — et on répare sur place.`,
+  (c) => `Bloqué à ${c.label} avec un pneu à plat ? On vient à vous — au bord de la route, sur un parking, devant chez vous ou au travail — et on change votre pneu sur place.`,
   (c) => `Vous cherchez un dépanneur pneu à ${c.label} ? MG Dépanne Pneus intervient dans toute la ville et ses alentours, en 30 minutes en moyenne, à toute heure.`,
-  (c) => `Crevaison, pneu éclaté ou roue de secours à monter à ${c.label} : un seul numéro, ${BIZ.phone}, et un dépanneur arrive en 30 minutes en moyenne.`,
+  (c) => `Crevaison ou pneu éclaté à ${c.label} : un seul numéro, ${BIZ.phone}, et un dépanneur arrive en 30 minutes en moyenne.`,
 ];
 const ROADS = [
   (c, r) => `Nos dépanneurs connaissent les grands axes ${c.d.de}, comme ${r}, et rejoignent rapidement ${c.label}.`,
@@ -369,7 +373,7 @@ for (const c of CITIES) {
   const faq = [
     [`Combien de temps pour un dépannage pneu à ${c.label} ?`, `30 minutes en moyenne. L'heure d'arrivée vous est confirmée au téléphone, avant le départ du dépanneur.`],
     [`Intervenez-vous à ${c.label} la nuit et le week-end ?`, `Oui, 24h/24 et 7j/7, jours fériés compris, partout à ${c.label} (${cps}).`],
-    [`Quel est le prix d'un dépannage pneu à ${c.label} ?`, `Le prix dépend de l'intervention (réparation de crevaison, changement de pneu, roue de secours…) et de l'heure. Il vous est annoncé au téléphone avant de partir. Paiement sur place par carte ou en espèces.`],
+    [`Quel est le prix d'un dépannage pneu à ${c.label} ?`, `Le prix dépend du pneu à changer, de votre véhicule et de l'heure. Il vous est annoncé au téléphone avant de partir. Paiement sur place par carte ou en espèces.`],
     [`Pouvez-vous changer mon pneu à domicile à ${c.label} ?`, `Oui. On intervient à domicile, au travail, sur un parking ou au bord de la route à ${c.label}.`],
     [`Intervenez-vous autour de ${c.label} ?`, `Oui, dans tout ${d.code === '75' ? 'Paris' : `le département ${d.code}`}, notamment à ${listFr(nbNames)}.`],
   ];
@@ -377,7 +381,7 @@ for (const c of CITIES) {
   add({
     path: c.url, active: 'zones',
     title: `Dépannage pneu ${c.label} (${c.cp[0] || d.code}) 24h/24 – 30 min | MG Dépanne Pneus`,
-    desc: `Pneu crevé à ${c.label} ? Dépannage pneu sur place en 30 min en moyenne, 24h/24 et 7j/7 : crevaison, changement de pneu, roue de secours. Prix annoncé avant de partir. ☎ ${BIZ.phone}`,
+    desc: `Pneu crevé à ${c.label} ? Dépannage pneu sur place en 30 min en moyenne, 24h/24 et 7j/7 : changement de pneu sur place. Prix annoncé avant de partir. ☎ ${BIZ.phone}`,
     crumbs,
     schema: [faqSchema(faq), { '@context': 'https://schema.org', '@type': 'Service', name: `Dépannage pneu ${c.label}`, serviceType: 'Dépannage pneu', provider: { '@id': `${BIZ.domain}/#entreprise` }, areaServed: { '@type': 'City', name: c.label, address: { '@type': 'PostalAddress', postalCode: c.cp[0], addressLocality: c.label, addressRegion: d.name, addressCountry: 'FR' } }, url: BIZ.domain + c.url, hasOfferCatalog: { '@type': 'OfferCatalog', name: `Dépannage pneu ${c.label}`, itemListElement: SERVICES.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: `${s.name} à ${c.label}` } })) } }],
     body: `${pageHero({ crumbs, eyebrow: `${c.label} · ${c.cp[0] || d.code}`, h1: `Dépannage pneu <span class="kw">${esc(c.label)}</span> 24h/24`, lead: esc(pick(INTRO, c.code)(c)), image: pick(['depannage-pneu-essonne-hero-960', 'pneu-creve-nuit-route-mouillee'], c.code, 1) })}
@@ -388,7 +392,7 @@ ${stats()}
 <p>${esc(pick(INTRO, c.code, 2)(c))}</p>
 <p>${esc(pick(ROADS, c.code)(c, listFr(rs)))} ${isParis ? '' : esc(pick(POP, c.code)(c))}</p>
 <p>${c.grpNom && !isParis ? `${esc(c.label)} fait partie de ${esc(c.grpNom)}. ` : ''}Nous intervenons aussi ${isParis ? 'dans les arrondissements voisins' : 'dans les communes voisines'} : ${nb.slice(0, 6).map(linkCity).join(', ')}.</p>
-<p>Sur place, le dépanneur <a href="/reparation-crevaison-${d.slugBase}/">répare la crevaison</a> quand c'est possible, sinon il <a href="/changement-pneu-${d.slugBase}/">change le pneu</a> ou <a href="/pose-roue-de-secours-${d.slugBase}/">monte votre roue de secours</a>. Le prix est annoncé avant de partir.</p></div>
+<p>Sur place, le dépanneur <a href="/changement-pneu-${d.slugBase}/">change votre pneu</a>, de jour comme de nuit (<a href="/depannage-pneu-24h-${d.slugBase}/">dépannage 24h/24</a>), <a href="/depannage-pneu-domicile-${d.slugBase}/">à domicile</a> ou au bord de la route. Le prix est annoncé avant de partir.</p></div>
 <div>${safety()}<div class="cta-row stack">${btnUrg()}${btnWa()}</div></div></div></section>
 <section class="sec" data-s="etapes"><div class="wrap"><div class="head"><span class="eyebrow">Comment ça marche</span><h2 class="h-l">Pneu crevé à ${esc(c.label)} : 3 étapes</h2></div>${steps(`à ${c.label}`)}</div></section>
 ${reviewsSection(`Avis clients : ${BIZ.rating} sur Google`)}
@@ -404,7 +408,7 @@ const GUIDE_FAQ = [
   ['Que faire en premier quand on crève ?', "Allumez vos warnings, ralentissez sans freiner brusquement et garez-vous le plus à droite possible, sur une surface plane. Enfilez votre gilet avant de sortir et placez-vous en sécurité."],
   ['Peut-on rouler avec un pneu crevé ?', "Non. Quelques centaines de mètres à plat suffisent à détruire la carcasse du pneu et parfois la jante. Arrêtez-vous dès que possible."],
   ['Crevaison sur l\'autoroute : qui appeler ?', "Sur autoroute et voie rapide concédée, utilisez la borne d'appel orange (tous les 2 km) ou le 112 : seul le dépanneur agréé peut intervenir. Hors autoroute, appelez-nous."],
-  ['La bombe anti-crevaison, bonne idée ?', "Elle peut dépanner pour un tout petit trou, mais le produit complique souvent la réparation ensuite. En cas de doute, appelez un dépanneur."],
+  ['La bombe anti-crevaison, bonne idée ?', "Elle peut dépanner pour un tout petit trou, mais elle ne remplace pas un vrai dépannage et rend le pneu plus difficile à contrôler. En cas de doute, appelez un dépanneur."],
   ...GENERAL_FAQ.slice(0, 2),
 ];
 add({
@@ -420,7 +424,7 @@ add({
 <h2>2. Mettez-vous en sécurité</h2><ul><li>Allumez vos feux de détresse (warnings).</li><li>Ralentissez progressivement, sans freiner fort.</li><li>Garez-vous le plus à droite possible, sur une zone plane et dégagée.</li><li>Enfilez votre gilet jaune <b>avant</b> de sortir du véhicule.</li><li>Posez le triangle à 30 m si vous pouvez le faire sans danger.</li><li>Faites sortir les passagers côté accotement et mettez-vous à l'abri.</li></ul>
 <h2>3. Ce qu'il ne faut pas faire</h2><ul><li>Rouler sur le pneu à plat jusqu'au garage : le pneu devient irréparable.</li><li>Changer la roue côté circulation, au bord d'une voie rapide.</li><li>Rester dans la voiture sur la bande d'arrêt d'urgence.</li></ul>
 <h2>4. Sur autoroute</h2><p>Sur les autoroutes et voies rapides concédées, la loi impose le dépanneur agréé. Utilisez la borne d'appel orange ou composez le 112. Une fois sorti de l'autoroute, ou sur toute autre route, appelez-nous.</p>
-<h2>5. Appelez un dépanneur pneu</h2><p>Appelez le <a class="js-call" href="${TEL}">${BIZ.phone}</a> ou envoyez votre position sur WhatsApp. On vous annonce le prix et l'heure d'arrivée avant de partir, puis on <a href="/reparation-crevaison/">répare la crevaison</a>, on <a href="/changement-pneu/">change le pneu</a> ou on <a href="/pose-roue-de-secours/">monte votre roue de secours</a> sur place.</p>
+<h2>5. Appelez un dépanneur pneu</h2><p>Appelez le <a class="js-call" href="${TEL}">${BIZ.phone}</a> ou envoyez votre position sur WhatsApp. On vous annonce le prix et l'heure d'arrivée avant de partir, puis on <a href="/changement-pneu/">change votre pneu</a> sur place.</p>
 </div>
 <div style="align-self:start;position:sticky;top:calc(var(--hdr) + 20px)">${safety()}<div class="cta-row stack">${btnUrg()}${btnWa()}</div></div></div></section>
 ${shareSection()}
@@ -431,7 +435,7 @@ ${finalCta()}`,
 
 // ----- Tarifs
 const PRICE_FAQ = [
-  ['Combien coûte un dépannage pneu ?', "Le prix dépend de l'intervention (réparation de crevaison, changement de pneu, pose de roue de secours, gonflage), du véhicule, de l'heure et du lieu. Il vous est annoncé au téléphone avant le départ du dépanneur."],
+  ['Combien coûte un dépannage pneu ?', "Le prix dépend du pneu à changer (sa dimension), du véhicule, de l'heure et du lieu. Il vous est annoncé au téléphone avant le départ du dépanneur."],
   ['Le prix peut-il changer sur place ?', "Le prix annoncé correspond à l'intervention décrite au téléphone. Si le dépanneur découvre sur place qu'une autre intervention est nécessaire (par exemple un pneu irréparable), il vous l'explique et vous annonce le nouveau prix avant de faire quoi que ce soit."],
   ['Quels moyens de paiement acceptez-vous ?', 'Carte bancaire (CB, Visa, Mastercard) et espèces, sur place.'],
   ['Le dépannage de nuit est-il plus cher ?', "Le prix tient compte de l'heure de l'intervention. Il vous est toujours annoncé avant le départ."],
@@ -444,7 +448,7 @@ add({
   schema: [faqSchema(PRICE_FAQ)],
   body: `${pageHero({ crumbs: [HOME, ['Tarifs', '/tarifs/']], eyebrow: 'Tarifs', h1: 'Prix du dépannage pneu : <span class="kw">annoncé avant de partir</span>', lead: "Pas de devis surprise à l'arrivée : vous connaissez le prix avant que le dépanneur prenne la route." })}
 <section class="sec" data-s="tarifs"><div class="wrap split">
-<div class="prose"><h2 style="margin-top:0">Comment est calculé le prix ?</h2><p>Chaque crevaison est différente. Le prix dépend de :</p><ul><li><b>l'intervention</b> : réparation de crevaison, changement de pneu, pose de roue de secours ou gonflage ;</li><li><b>votre véhicule et la dimension du pneu</b> (inscrite sur le flanc, ex. 205/55 R16) ;</li><li><b>l'heure</b> : jour, nuit, week-end ou jour férié ;</li><li><b>le lieu</b> où vous êtes immobilisé.</li></ul><p>Au téléphone, on vous pose ces quelques questions et on vous annonce le prix et l'heure d'arrivée. Vous décidez ensuite, sans engagement.</p><div class="cta-row stack">${btnUrg('Demander le prix · ' + BIZ.phone)}</div></div>
+<div class="prose"><h2 style="margin-top:0">Comment est calculé le prix ?</h2><p>Chaque crevaison est différente. Le prix dépend de :</p><ul><li><b>l'intervention</b> : changement de pneu sur place, à domicile ou au bord de la route ;</li><li><b>votre véhicule et la dimension du pneu</b> (inscrite sur le flanc, ex. 205/55 R16) ;</li><li><b>l'heure</b> : jour, nuit, week-end ou jour férié ;</li><li><b>le lieu</b> où vous êtes immobilisé.</li></ul><p>Au téléphone, on vous pose ces quelques questions et on vous annonce le prix et l'heure d'arrivée. Vous décidez ensuite, sans engagement.</p><div class="cta-row stack">${btnUrg('Demander le prix · ' + BIZ.phone)}</div></div>
 ${ticket()}</div></section>
 ${faqSection(PRICE_FAQ, 'Tarifs : vos questions', true)}
 ${finalCta()}`,
