@@ -758,3 +758,55 @@ main>.sec-light+.final{box-shadow:0 -30px 60px -40px rgba(120,10,12,.5)}
 .final{border-radius:var(--sheet) var(--sheet) 0 0}
 .foot{margin-top:calc(-1 * var(--sheet));padding-top:calc(56px + var(--sheet))}
 .final{z-index:3}
+
+/* ===================== Intégration des couleurs : fond clair continu + panneaux ===================== */
+main{background:var(--paper)}
+/* annule l'effet « feuilles » précédent */
+main>section{margin-top:0!important;box-shadow:none!important;border-radius:0}
+main>section:not(.sec-light):not(.hero):not(.phero):not(.stats)+.sec-light,main>.sec-light+section:not(.sec-light){border-radius:0}
+.sec-light,.sec-light+.sec-light{background:transparent;border-top:0}
+.statement{background:transparent}
+/* Haut de page sombre aux coins arrondis, posé sur le fond clair */
+.hero,.phero{border-radius:0 0 clamp(24px,4vw,48px) clamp(24px,4vw,48px);overflow:hidden;z-index:1}
+.phero{border-bottom:0}
+.stats{background:transparent;padding-bottom:clamp(8px,2vw,24px)}
+.stats-card{position:relative;z-index:2}
+/* Sections sombres => panneaux bleu nuit arrondis dans la page */
+main>section.sec:not(.sec-light){background:transparent;color:var(--text);padding-block:clamp(10px,1.6vw,20px)}
+main>section.sec:not(.sec-light)::before,main>section.sec:not(.sec-light)::after{display:none}
+main>section.sec:not(.sec-light)>.wrap{
+  position:relative;isolation:isolate;overflow:hidden;
+  max-width:calc(var(--wrap) + 96px);
+  margin-inline:max(10px,env(safe-area-inset-left,0px));
+  padding:clamp(40px,6vw,88px) clamp(20px,5vw,64px);
+  border-radius:clamp(24px,3vw,36px);
+  background:radial-gradient(70% 90% at 100% 0%,rgba(239,43,45,.16),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(255,176,32,.07),transparent 60%),var(--bg-2);
+  box-shadow:0 40px 80px -50px rgba(6,11,22,.6)}
+@media (min-width:1316px){main>section.sec:not(.sec-light)>.wrap{margin-inline:auto}}
+main>section.sec:not(.sec-light)>.wrap::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 20%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse 80% 70% at 70% 20%,#000 10%,transparent 70%)}
+/* Le bloc rouge final devient un panneau */
+.final{background:transparent;padding:clamp(10px,1.6vw,20px) 0 clamp(28px,4vw,56px)}
+.final::before,.final::after{display:none}
+.final .wrap{position:relative;isolation:isolate;overflow:hidden;max-width:calc(var(--wrap) + 96px);margin-inline:max(10px,env(safe-area-inset-left,0px));border-radius:clamp(24px,3vw,36px);background:#8f1013;box-shadow:0 40px 80px -40px rgba(185,23,26,.55)}
+@media (min-width:1316px){.final .wrap{margin-inline:auto}}
+.final .wrap::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 110% at 50% 0%,rgba(239,43,45,.8),rgba(140,14,17,.92) 75%)}
+.final .final-bg{z-index:-2}
+/* Pied de page : arrondi en haut, posé sur le fond clair */
+body{background:var(--paper)}
+.foot{margin-top:0;padding-top:56px;border-radius:clamp(24px,4vw,48px) clamp(24px,4vw,48px) 0 0;border-top:0}
+/* Liens connexes sur fond clair */
+main>section.sec-alt[data-s="liens"]>.wrap{background:var(--bg-2)}
+/* Carte des chiffres : blanche, à cheval sur la photo et le fond clair */
+main>.stats{z-index:3}
+.stats-card{background:#fff;border-color:#e6e9ef;box-shadow:0 30px 60px -30px rgba(6,11,22,.45)}
+.stats-card li,.stats-card li:nth-child(odd){border-color:#eceff4}
+.stats-card strong{color:var(--ink)}
+.stats-card span span{color:var(--ink-2)}
+.st-ic{background:#fff1f1;color:var(--red-2)}
+.st-ic .app{box-shadow:none}
+.stats .stats-card{background:#fff;gap:0}
+.wrap>*,.split>*,.zones-split>*,.form-split>*{min-width:0}
+@media (max-width:380px){main>section.sec:not(.sec-light)>.wrap,.final .wrap{padding-inline:16px;margin-inline:8px}.h-xl{font-size:36px}}
+@media (max-width:380px){.btn-urg .u2{white-space:normal;text-align:center}.btn-urg{height:auto;min-height:var(--h)}h1,h2{hyphens:auto;-webkit-hyphens:auto}}
+.prose>*,.head>*{min-width:0;max-width:100%}
+@media (max-width:380px){.btn-xl{padding-inline:14px}.btn-urg .u1{font-size:18px;gap:8px}}
