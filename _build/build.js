@@ -550,7 +550,7 @@ add({
   body: `<section class="sec"><div class="wrap" style="text-align:center;display:grid;gap:18px;justify-items:center;padding-block:60px">
 <span class="tl-dot" style="position:static">${icon('check')}</span><h1 class="h-xl">Demande <span class="kw">envoyée</span>.</h1><p class="lead">Merci ! Un dépanneur vous rappelle très vite pour confirmer le prix et l'heure d'arrivée. Si c'est urgent, appelez directement.</p>
 <div class="cta-row" style="justify-content:center">${btnUrg()}<a class="btn btn-ghost btn-xl" href="/">Retour à l'accueil</a></div></div></section>
-<script>if(typeof gtag==='function'){gtag('event','envoi_formulaire',{send_to:'${BIZ.ga4}'});gtag('event','envoi_formulaire',{send_to:'${BIZ.adsId}'});}</script>`,
+<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'envoi_formulaire',page_path:location.pathname});</script>`,
 });
 
 // ----- 404

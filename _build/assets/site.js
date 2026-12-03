@@ -73,7 +73,7 @@
     if (service) { var sel = dlg.querySelector('select[name="Service"]'); if (sel) sel.value = service; }
     dlg.showModal(); d.body.style.overflow = 'hidden';
     var f = dlg.querySelector('input[name="Nom"]'); if (f) setTimeout(function () { f.focus(); }, 60);
-    if (typeof gtag === 'function') gtag('event', 'ouverture_formulaire', { send_to: 'G-M64H4GWDD9', link_location: from || 'page' });
+    push('ouverture_formulaire', { link_location: from || 'page' });
   }
   if (dlg) {
     dlg.addEventListener('close', function () { d.body.style.overflow = ''; });
@@ -91,7 +91,7 @@
     var pg = form.querySelector('[data-page]'); if (pg) pg.value = location.href;
     form.addEventListener('submit', function () {
       var btn = form.querySelector('.f-submit'); if (btn) { btn.disabled = true; btn.textContent = 'Envoi en cours…'; }
-      if (typeof gtag === 'function') gtag('event', 'envoi_formulaire_clic', { send_to: 'G-M64H4GWDD9', transport_type: 'beacon' });
+      push('envoi_formulaire_clic', {});
     });
   });
   d.querySelectorAll('.f-geo').forEach(function (b) {
@@ -107,8 +107,12 @@
     });
   });
 
-  /* Mesure Google Ads / GA4 */
-  var ADS = { clic_appel: 'AW-18088033315/5aAmCJSOtrodEKP4hbFD', clic_whatsapp: 'AW-18088033315/yWZlCK-dtrodEKP4hbFD' };
+  /* Mesure : événements envoyés à Google Tag Manager (balises Ads et GA4 configurées dans GTM) */
+  function push(n, data) {
+    window.dataLayer = window.dataLayer || [];
+    data = data || {}; data.event = n; data.page_path = location.pathname;
+    window.dataLayer.push(data);
+  }
   function where(a) {
     var z = a.closest('header,section,footer,nav,.drawer');
     if (!z) return 'page';
@@ -118,16 +122,12 @@
     if (z.tagName === 'NAV') return 'barre_mobile';
     return z.getAttribute('data-s') || 'section';
   }
-  function track(n, a) {
-    if (typeof gtag !== 'function') return;
-    gtag('event', n, { send_to: 'AW-18088033315', transport_type: 'beacon' });
-    if (ADS[n]) gtag('event', 'conversion', { send_to: ADS[n], transport_type: 'beacon' });
-    gtag('event', n, { send_to: 'G-M64H4GWDD9', link_location: where(a), page_path: location.pathname, transport_type: 'beacon' });
-  }
+  function track(n, a) { push(n, { link_location: where(a), link_url: a.href }); }
   d.addEventListener('click', function (e) {
     var a = e.target.closest('a'); if (!a) return;
-    if (a.classList.contains('js-call')) track('clic_appel', a);
-    else if (a.classList.contains('js-wa')) track('clic_whatsapp', a);
-    else if (a.classList.contains('js-sms')) track('clic_sms', a);
+    var h = a.getAttribute('href') || '';
+    if (a.classList.contains('js-call') || h.indexOf('tel:') === 0) track('clic_appel', a);
+    else if (a.classList.contains('js-wa') || h.indexOf('wa.me') > -1 || h.indexOf('whatsapp') > -1) track('clic_whatsapp', a);
+    else if (a.classList.contains('js-sms') || h.indexOf('sms:') === 0) track('clic_sms', a);
   });
 })();

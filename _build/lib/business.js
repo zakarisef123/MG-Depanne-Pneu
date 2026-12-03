@@ -12,13 +12,13 @@ const BIZ = {
   geo: { lat: 48.6807824, lng: 2.5026636 },
   maps: 'https://www.google.com/maps/place/MG+D%C3%89PANNE+PNEU/@48.6807824,2.5026636,12z/data=!4m6!3m5!1s0x47e5d9388873519f:0x574d9116b3bdaa09!8m2!3d48.6807824!4d2.5026636!16s%2Fg%2F11zkwgdm60',
   reviewUrl: 'https://search.google.com/local/writereview?placeid=',
-  adsId: 'AW-18088033315',
-  ga4: 'G-M64H4GWDD9',
-  convCall: 'AW-18088033315/5aAmCJSOtrodEKP4hbFD',
-  convWa: 'AW-18088033315/yWZlCK-dtrodEKP4hbFD',
+  // Mesure : tout passe par Google Tag Manager (conteneur ci-dessous). Les balises Google Ads
+  // (AW-18088033315 : clic appel, clic WhatsApp, appels depuis le site) et GA4 (G-M64H4GWDD9)
+  // sont configurées dans GTM, pas dans le code. Le site envoie seulement des événements dataLayer :
+  // clic_appel, clic_whatsapp, clic_sms, ouverture_formulaire, envoi_formulaire_clic, envoi_formulaire.
+  gtm: 'GTM-P8HT7H43',
   // Adresse qui reçoit les demandes du formulaire (FormSubmit, déjà activée sur l'ancien site).
   formEmail: 'mgdepannepneus@gmail.com',
-  convPhoneNumber: 'AW-18088033315/_WQECJ3T3r4dEKP4hbFD',
 };
 
 // Services proposés (comme sur l'ancien site) + dépannage 24h/24.
