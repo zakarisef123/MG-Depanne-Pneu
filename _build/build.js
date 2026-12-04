@@ -8,6 +8,7 @@ const { BIZ, SERVICES, DEPTS, GENERAL_FAQ } = require('./lib/business');
 const { esc, slugify, icon, app, PAY, TEL, SMS, waHref, btnUrg, btnWa, reviewCards, faqHtml, faqSchema } = require('./lib/ui');
 const { layout, crumbsHtml, IMG } = require('./lib/layout');
 const { formSection, formBtn } = require('./lib/form');
+const CONSENT = require('./lib/consent');
 
 const ROOT = path.join(__dirname, '..');
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -524,6 +525,7 @@ add({
 <h2>Éditeur du site</h2><p>${BIZ.name} — dépannage pneu mobile en Île-de-France.<br>Téléphone : ${BIZ.phone}<br><!-- À compléter : raison sociale, forme juridique, SIRET, adresse du siège, directeur de la publication. --></p>
 <h2>Hébergement</h2><p>Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre.</p>
 <h2>Données personnelles</h2><p>Ce site ne collecte aucune donnée via formulaire. Les appels, SMS et messages WhatsApp sont utilisés uniquement pour organiser votre dépannage. Le site utilise Google Analytics et Google Ads pour mesurer son audience et les clics sur les boutons d'appel.</p>
+${CONSENT.legal(BIZ.name)}
 <h2>Crédits</h2><p>Icônes : Lucide (licence ISC) et Simple Icons (CC0). Les marques WhatsApp, Google et Google Maps appartiennent à leurs propriétaires respectifs.</p>
 </div></div></section>`,
 });

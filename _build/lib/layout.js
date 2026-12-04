@@ -2,6 +2,7 @@
 const { BIZ, SERVICES, DEPTS } = require('./business');
 const { esc, icon, app, TEL, waHref, btnUrg } = require('./ui');
 const { formDialog } = require('./form');
+const CONSENT = require('./consent');
 
 // Photos : celles de MG Dépanne Pneus (images/) + 3 photos libres Wikimedia (assets/img/, crédits en pied de page)
 const IMG = {
@@ -94,7 +95,7 @@ function footer(topCities) {
 <div><h4>Départements</h4><ul>${DEPTS.map((d) => `<li><a href="/depannage-pneu-${d.slugBase}/">Dépannage pneu ${esc(d.name)} (${d.code})</a></li>`).join('')}</ul></div>
 <div><h4>Villes</h4><ul>${topCities.map((c) => `<li><a href="/${c.slug}/">${esc(c.label)}</a></li>`).join('')}<li><a href="/zones-intervention/"><b>Toutes les villes →</b></a></li></ul></div>
 </div>
-<div class="foot-bottom"><span>© ${new Date().getFullYear()} ${BIZ.name} · Dépannage pneu 24h/24 en Île-de-France<br><small>${CREDITS}</small></span><span><a href="/tarifs/">Tarifs</a> · <a href="/avis-clients/">Avis</a> · <a href="/faq/">FAQ</a> · <a href="/contact/">Contact</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="/plan-du-site/">Plan du site</a></span></div>
+<div class="foot-bottom"><span>© ${new Date().getFullYear()} ${BIZ.name} · Dépannage pneu 24h/24 en Île-de-France<br><small>${CREDITS}</small></span><span><a href="/tarifs/">Tarifs</a> · <a href="/avis-clients/">Avis</a> · <a href="/faq/">FAQ</a> · <a href="/contact/">Contact</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="#" data-cc>Gérer les cookies</a> · <a href="/plan-du-site/">Plan du site</a></span></div>
 </div></footer>
 <nav class="callbar" aria-label="Appel rapide">${btnUrg(BIZ.phone)}<a class="btn btn-wa js-wa" href="${waHref()}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">${app('wa')}<span class="wa-l">WhatsApp</span></a><button type="button" class="btn btn-wa cb-form js-form" data-open-form aria-label="Demande en ligne">${icon('clipboard-list')}</button></nav>
 ${formDialog()}`;
@@ -134,6 +135,7 @@ ${preload}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&amp;display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=${ctx.v}">
+${CONSENT.headScript()}
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${BIZ.gtm}');</script>
 <!-- End Google Tag Manager -->
@@ -148,6 +150,7 @@ ${p.body}
 </main>
 ${footer(ctx.topCities)}
 <script src="/assets/site.js?v=${ctx.v}" defer></script>
+${CONSENT.banner({ bg: 'var(--surface)', text: 'var(--text)', muted: 'var(--muted)', line: 'var(--line-2)', accent: 'var(--red)', accentText: '#fff', radius: '14px', font: 'var(--body)' })}
 </body>
 </html>
 `;
