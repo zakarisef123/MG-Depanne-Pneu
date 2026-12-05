@@ -52,14 +52,14 @@
   d.querySelectorAll('.js-geo').forEach(function (b) {
     b.addEventListener('click', function () {
       var msg = d.querySelector('.share-msg');
-      var fallback = function () { location.href = WA + encodeURIComponent("Bonjour, j'ai un pneu crevé, je suis à "); };
-      track('clic_whatsapp', b);
+      var fallback = function () { track('clic_whatsapp', b); location.href = WA + encodeURIComponent("Bonjour, j'ai un pneu crevé, je suis à "); };
       if (!navigator.geolocation) return fallback();
       if (msg) msg.textContent = 'Localisation en cours…';
       navigator.geolocation.getCurrentPosition(function (p) {
         var lat = p.coords.latitude.toFixed(6), lng = p.coords.longitude.toFixed(6);
         var txt = "Bonjour, j'ai un pneu crevé. Ma position : https://maps.google.com/?q=" + lat + ',' + lng;
         if (msg) msg.textContent = 'Position trouvée, ouverture de WhatsApp…';
+        track('clic_whatsapp', b);
         location.href = WA + encodeURIComponent(txt);
       }, function () { if (msg) msg.textContent = 'Position refusée : écrivez votre adresse dans WhatsApp.'; fallback(); }, { enableHighAccuracy: true, timeout: 9000, maximumAge: 60000 });
     });
@@ -122,7 +122,20 @@
     if (z.tagName === 'NAV') return 'barre_mobile';
     return z.getAttribute('data-s') || 'section';
   }
-  function track(n, a) { push(n, { link_location: where(a), link_url: a.href }); }
+  /* Anti-clics fantômes : l'événement n'est envoyé que si le téléphone ouvre vraiment l'appel ou WhatsApp
+     (la page passe en arrière-plan dans les 8 s). Un « Annuler » sur iPhone ou une touche par erreur ne compte pas.
+     Un seul envoi par type et par page vue. */
+  var sent = {};
+  function onLeave(n, cb) {
+    if (sent[n]) return;
+    var done = false, t;
+    function off() { d.removeEventListener('visibilitychange', vis); window.removeEventListener('pagehide', go); clearTimeout(t); }
+    function go() { if (done) return; done = true; off(); sent[n] = true; cb(); }
+    function vis() { if (d.visibilityState === 'hidden') go(); }
+    d.addEventListener('visibilitychange', vis); window.addEventListener('pagehide', go);
+    t = setTimeout(function () { done = true; off(); }, 8000);
+  }
+  function track(n, a) { var data = { link_location: where(a), link_url: a.href || '' }; onLeave(n, function () { push(n, data); }); }
   d.addEventListener('click', function (e) {
     var a = e.target.closest('a'); if (!a) return;
     var h = a.getAttribute('href') || '';
