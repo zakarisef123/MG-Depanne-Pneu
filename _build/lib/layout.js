@@ -144,6 +144,16 @@ ${schemas.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</s
 </head>
 <body>
 <!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${BIZ.gtm}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- Clixtell Tracking Code -->
+<script type='text/javascript'>
+var script=document.createElement('script');
+var prefix=document.location.protocol;
+script.async=true;script.type='text/javascript';
+var target=prefix + '//scripts.clixtell.com/track.js';
+script.src=target;var elem=document.head;
+elem.appendChild(script);
+</script>
+<!-- End Clixtell Tracking Code -->
 ${header(p.active)}
 <main id="contenu">
 ${p.body}
