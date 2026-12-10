@@ -1,3 +1,22 @@
+/* Suivi serveur des contacts : mémorise le clic d'annonce (gclid) pour la session, puis signale chaque appel
+   ou WhatsApp confirmé à /api/lead. Fonctionne même si les cookies sont refusés (sessionStorage, effacé à la
+   fermeture de l'onglet). Sert à importer les contacts dans Google Ads. */
+(function () {
+  var K = 'ads_clk';
+  try {
+    var q = new URLSearchParams(location.search), g = q.get('gclid'), b = q.get('gbraid'), w = q.get('wbraid');
+    if (g || b || w) sessionStorage.setItem(K, JSON.stringify({ g: g || '', b: b || '', w: w || '', c: q.get('gad_campaignid') || '', t: Date.now(), l: location.pathname }));
+  } catch (e) {}
+  window.srvLead = function (n) {
+    var s = null;
+    try { s = JSON.parse(sessionStorage.getItem(K) || 'null'); } catch (e) {}
+    var body = JSON.stringify({ e: n, p: location.pathname, ad: s });
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/lead', new Blob([body], { type: 'text/plain' }))))
+        fetch('/api/lead', { method: 'POST', body: body, keepalive: true });
+    } catch (e) {}
+  };
+})();
 /* MG Dépanne Pneus — interactions légères (aucune dépendance) */
 (function () {
   var d = document, root = d.documentElement;
@@ -135,7 +154,7 @@
     d.addEventListener('visibilitychange', vis); window.addEventListener('pagehide', go);
     t = setTimeout(function () { done = true; off(); }, 8000);
   }
-  function track(n, a) { var data = { link_location: where(a), link_url: a.href || '' }; onLeave(n, function () { push(n, data); }); }
+  function track(n, a) { var data = { link_location: where(a), link_url: a.href || '' }; onLeave(n, function () { push(n, data); if (window.srvLead) window.srvLead(n); }); }
   d.addEventListener('click', function (e) {
     var a = e.target.closest('a'); if (!a) return;
     var h = a.getAttribute('href') || '';
